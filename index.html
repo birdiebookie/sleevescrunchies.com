@@ -1,799 +1,977 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sleeve Scrunchies® | The Original Sleeve Holder</title>
-<meta name="description" content="Sleeve Scrunchies® — The original sleeve holder. Over 9 million sold. Shop soccer, softball and volleyball Sleeve Scrunchies and athletic headbands.">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Your Own Sleeve Scrunchies</title>
 <style>
-* {
-    box-sizing: border-box;
+:root{--ink:#1d1d1f;--muted:#5b5b66;--line:#e4e2dc;--bg:#faf8f4;--accent:#d62828;--orange:#f5a20a;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45}
+.slogan{background:#111;color:#fff;text-align:center;padding:22px 16px 18px;font-family:Impact,"Haettenschweiler","Arial Black",sans-serif;font-style:italic;letter-spacing:1px;line-height:1}
+.slogan span{display:inline-block;margin:0 .18em;font-size:clamp(40px,8vw,84px);transform:skew(-6deg)}
+.slogan .g{color:var(--orange)}
+header{padding:22px 20px 4px;text-align:center}
+h1{margin:0;font-size:clamp(26px,4.5vw,40px);letter-spacing:-.5px;line-height:1.1}
+header p{margin:8px auto 0;color:var(--muted);max-width:640px}
+
+/* Real sleeves gallery */
+.gallery{max-width:1120px;margin:16px auto 0;padding:0 20px}
+.gallery h2{margin:0 0 4px;font-size:22px}
+.gallery>p{margin:0 0 12px;color:var(--muted);font-size:16px}
+.gal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.gal-grid{grid-template-columns:minmax(0,1fr)}}
+.gal-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.gal-card img{width:100%;height:auto;display:block}
+.gal-cap{font-size:18px;font-weight:800}
+.gal-cap span{display:block;font-size:15px;font-weight:600;color:var(--muted)}
+.gal-card .btn{margin-top:auto}
+.flash{animation:flash 2.2s ease-out}
+@keyframes flash{0%,55%{box-shadow:0 0 0 6px #f5a20a;border-color:#f5a20a}100%{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none;box-shadow:0 0 0 6px #f5a20a}}
+
+/* Ideas box */
+.ideas{max-width:1120px;margin:16px auto 0;padding:0 20px}
+.ideas-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.ideas-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ideas h2{margin:0;font-size:22px}
+.ideas-nav{display:flex;gap:8px}
+.ideas-nav button{font-size:18px;font-weight:800;min-width:52px;height:48px;border-radius:12px;border:2px solid #cfccc4;background:#fff;cursor:pointer;padding:0 12px}
+.idea-slide{display:block;width:100%;border:0;background:none;padding:12px 0 0;cursor:pointer;text-align:center;font:inherit;color:inherit}
+.idea-slide svg{width:100%;max-width:820px;height:auto;display:block;margin:0 auto}
+.idea-cap{font-size:19px;font-weight:700;margin-top:8px}
+.idea-tap{font-size:15px;color:var(--muted)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.dots span{width:11px;height:11px;border-radius:50%;background:#d6d3cc}
+.dots span.on{background:var(--ink)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:18px 20px 60px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+@media(max-width:880px){.wrap{grid-template-columns:1fr}}
+.preview{position:sticky;top:12px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+@media(max-width:880px){.preview{position:static}}
+.strap svg{width:100%;height:auto;display:block}
+.label{font-size:14px;color:var(--muted);margin:14px 0 6px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.label:first-child{margin-top:0}
+.guide{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);margin-top:12px;cursor:pointer}
+.guide input{width:20px;height:20px}
+.price{display:flex;justify-content:space-between;align-items:center;margin:18px 0 14px;padding-top:16px;border-top:1px solid var(--line);font-size:19px}
+.price b{font-size:30px}
+.controls{display:flex;flex-direction:column;gap:20px}
+fieldset{border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px 18px 20px;margin:0}
+legend{font-weight:800;font-size:19px;padding:0 6px}
+input[type=text]{width:100%;font-size:24px;padding:12px 14px;border:2px solid #cfccc4;border-radius:12px;font-weight:700;text-transform:uppercase}
+input:focus-visible,button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.hint{font-size:15px;color:var(--muted);margin:6px 0 0}
+.check{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font-size:17px;cursor:pointer}
+.check input{width:22px;height:22px}
+.swatches,.chips{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:50px;height:50px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #cfccc4;cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+.chip{font-size:18px;padding:10px 16px;border-radius:999px;border:2px solid #cfccc4;background:#fff;cursor:pointer;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.chip svg{height:26px;width:auto}
+.sub{font-size:15px;font-weight:700;color:var(--muted);margin:16px 0 8px}
+.sub:first-child{margin-top:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:3px solid #e4e2dc;border-radius:14px;background:#fff;padding:8px 8px 10px;cursor:pointer;font:inherit;font-size:16px;font-weight:700;color:var(--ink);text-align:center}
+.tile svg{width:100%;height:auto;display:block;margin-bottom:6px}
+.tile[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.btn{display:block;font-size:19px;font-weight:800;padding:15px 18px;border-radius:14px;border:0;cursor:pointer;width:100%;margin-top:10px}
+.primary{background:var(--accent);color:#fff}
+.secondary{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.link{font-size:15px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:12px;padding:0}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:52px;height:52px;font-size:28px;font-weight:700;border-radius:12px;border:2px solid #cfccc4;background:#fff;cursor:pointer}
+.qty output{font-size:26px;font-weight:800;min-width:44px;text-align:center}
+.cart{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.cart h2{font-size:19px;margin:0 0 6px}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.item-body{flex:1;min-width:0}
+.item-pic svg{width:100%;max-width:340px;height:auto;display:block;margin-bottom:4px}
+.item button{background:none;border:0;color:var(--accent);font-weight:800;cursor:pointer;font-size:15px}
+.stock{display:block;font-size:14px;color:var(--muted);font-weight:600;margin-top:2px}
+.stock.low{color:#b42318}
+.tile:disabled{opacity:.45;cursor:not-allowed}
+a.btn{text-decoration:none;text-align:center;box-sizing:border-box}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;margin-top:10px}
+.msg{font-size:16px;color:#1a7f37;margin-top:10px;min-height:1.3em;font-weight:600}
+.ladder{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.ladder th,.ladder td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+.ladder td:last-child,.ladder th:last-child{text-align:right}
+.deal{color:#1a7f37;font-weight:800;font-size:15px}
+.roster{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.roster-row{display:flex;gap:8px;align-items:center}
+.roster-row span{font-weight:800;min-width:28px;color:var(--muted)}
+.roster-row input{font-size:20px;padding:10px 12px}
+.roster-row button{background:none;border:0;color:var(--accent);font-weight:800;cursor:pointer;font-size:15px}
+.sum{display:flex;justify-content:space-between;font-size:16px;padding:4px 0}
+.more{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 18px}
+.more summary{font-weight:800;font-size:17px;cursor:pointer}
+.mini{display:none}
+@media(max-width:880px){
+  .mini{display:block;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);grid-column:1/-1}
+  .mini svg{width:100%;height:auto;display:block}
 }
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #111;
-    background: #fff;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-/* HEADER */
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: #fff;
-    border-bottom: 1px solid #e5e5e5;
-}
-
-.header-inner {
-    max-width: 1200px;
-    margin: auto;
-    padding: 18px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.logo {
-    font-size: 27px;
-    font-weight: 900;
-    letter-spacing: -1px;
-    white-space: nowrap;
-}
-
-.logo span {
-    font-size: 12px;
-    vertical-align: top;
-    margin-left: 2px;
-}
-
-nav {
-    display: flex;
-    gap: 28px;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: .5px;
-}
-
-nav a:hover {
-    text-decoration: underline;
-}
-
-.shop-button {
-    background: #111;
-    color: #fff;
-    padding: 11px 18px;
-    border-radius: 30px;
-    font-weight: 800;
-    font-size: 13px;
-}
-
-/* HERO */
-.hero {
-    text-align: center;
-    padding: 70px 20px 55px;
-    background: linear-gradient(to bottom, #fff, #f7f7f7);
-}
-
-.hero h1 {
-    margin: 0;
-    font-size: clamp(42px, 7vw, 78px);
-    line-height: .95;
-    font-weight: 1000;
-    letter-spacing: -4px;
-}
-
-.hero-tagline {
-    margin: 25px 0 8px;
-    font-size: clamp(24px, 4vw, 42px);
-    font-weight: 1000;
-    letter-spacing: -1px;
-}
-
-.hero-subtag {
-    margin: 0 auto 24px;
-    font-size: clamp(18px, 3vw, 27px);
-    font-weight: 800;
-}
-
-.hero-description {
-    max-width: 650px;
-    margin: auto;
-    font-size: 17px;
-    line-height: 1.6;
-    color: #555;
-}
-
-.million {
-    display: inline-block;
-    margin-top: 28px;
-    padding: 12px 22px;
-    border: 2px solid #111;
-    border-radius: 30px;
-    font-size: 15px;
-    font-weight: 900;
-}
-
-/* SPORT NAV */
-.sports {
-    max-width: 1200px;
-    margin: auto;
-    padding: 55px 20px 20px;
-}
-
-.section-title {
-    text-align: center;
-    font-size: 34px;
-    font-weight: 1000;
-    margin: 0 0 30px;
-}
-
-.sport-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.sport-card {
-    min-height: 150px;
-    border-radius: 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
-    text-align: center;
-    transition: transform .2s, box-shadow .2s;
-}
-
-.sport-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(0,0,0,.12);
-}
-
-.sport-card h2 {
-    margin: 0 0 7px;
-    font-size: 28px;
-    font-weight: 1000;
-}
-
-.sport-card p {
-    margin: 0;
-    font-weight: 700;
-}
-
-.soccer {
-    background: #eef5ff;
-}
-
-.softball {
-    background: #fff4c7;
-}
-
-.volleyball {
-    background: #f1f1f1;
-}
-
-/* PRODUCTS */
-.products {
-    max-width: 1200px;
-    margin: auto;
-    padding: 60px 20px;
-}
-
-.product-section {
-    margin-bottom: 75px;
-}
-
-.product-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    border-bottom: 2px solid #111;
-    margin-bottom: 25px;
-    padding-bottom: 12px;
-}
-
-.product-heading h2 {
-    margin: 0;
-    font-size: 30px;
-    font-weight: 1000;
-}
-
-.product-heading span {
-    font-size: 14px;
-    font-weight: 700;
-    color: #666;
-}
-
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-}
-
-.product-card {
-    background: #fff;
-    border: 1px solid #e5e5e5;
-    border-radius: 14px;
-    overflow: hidden;
-    transition: transform .2s, box-shadow .2s;
-}
-
-.product-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 22px rgba(0,0,0,.1);
-}
-
-.product-image {
-    height: 210px;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
-}
-
-.product-image img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-}
-
-.photo-placeholder {
-    color: #aaa;
-    font-size: 13px;
-    text-align: center;
-    padding: 20px;
-}
-
-.product-info {
-    padding: 15px;
-    text-align: center;
-}
-
-.product-info h3 {
-    margin: 0 0 5px;
-    font-size: 17px;
-    font-weight: 900;
-}
-
-.product-info p {
-    margin: 0 0 13px;
-    color: #666;
-    font-size: 13px;
-}
-
-.buy-button {
-    display: inline-block;
-    background: #111;
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 25px;
-    font-size: 13px;
-    font-weight: 800;
-}
-
-/* BRAND STORY */
-.story {
-    background: #111;
-    color: #fff;
-    padding: 75px 20px;
-    text-align: center;
-}
-
-.story-inner {
-    max-width: 800px;
-    margin: auto;
-}
-
-.story h2 {
-    margin: 0 0 20px;
-    font-size: clamp(32px, 5vw, 52px);
-    font-weight: 1000;
-}
-
-.story p {
-    margin: 0 auto 18px;
-    font-size: 18px;
-    line-height: 1.7;
-    color: #ddd;
-}
-
-.story-highlight {
-    margin-top: 30px;
-    font-size: 22px;
-    font-weight: 900;
-}
-
-/* FOOTER */
-footer {
-    background: #050505;
-    color: #aaa;
-    text-align: center;
-    padding: 35px 20px;
-    font-size: 13px;
-}
-
-footer strong {
-    color: #fff;
-}
-
-/* MOBILE */
-@media (max-width: 800px) {
-
-    .header-inner {
-        padding: 15px;
-    }
-
-    .logo {
-        font-size: 21px;
-    }
-
-    nav {
-        display: none;
-    }
-
-    .shop-button {
-        padding: 9px 14px;
-    }
-
-    .hero {
-        padding: 50px 18px 40px;
-    }
-
-    .hero h1 {
-        letter-spacing: -2px;
-    }
-
-    .sport-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .product-image {
-        height: 160px;
-    }
-
-    .product-heading {
-        display: block;
-    }
-
-    .product-heading span {
-        display: block;
-        margin-top: 5px;
-    }
-
-    .story {
-        padding: 55px 20px;
-    }
-}
-
-@media (max-width: 430px) {
-
-    .product-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .product-image {
-        height: 135px;
-    }
-
-    .product-info h3 {
-        font-size: 15px;
-    }
-}
+.spell{display:flex;align-items:flex-start;gap:10px;font-size:16px;margin:4px 0 2px;cursor:pointer;font-weight:600}
+.spell input{width:22px;height:22px;flex:none;margin-top:1px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:30px}
+.gocart{position:fixed;top:12px;right:12px;z-index:50;display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;padding:12px 18px;border-radius:999px;border:3px solid #fff;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.gocart b{background:#fff;color:var(--accent);border-radius:999px;min-width:30px;padding:0 8px;text-align:center}
+@media(max-width:640px){.gocart{top:auto;bottom:14px;right:14px}}
+[hidden]{display:none !important}
 </style>
 </head>
-
 <body>
+<button class="gocart" id="goCart" aria-label="Go to cart">🛒 Go to cart <b id="cartCount">0</b></button>
+<div class="slogan" aria-label="Suns Out Guns Out"><span>SUNS OUT</span> <span class="g">GUNS OUT</span></div>
 
 <header>
-    <div class="header-inner">
-        <a href="#" class="logo">SLEEVE SCRUNCHIES<span>®</span></a>
-
-        <nav>
-            <a href="#soccer">SOCCER</a>
-            <a href="#softball">SOFTBALL</a>
-            <a href="#volleyball">VOLLEYBALL</a>
-            <a href="#headbands">HEADBANDS</a>
-        </nav>
-
-        <a href="#sports" class="shop-button">SHOP</a>
-    </div>
+  <h1>Design Your Own Sleeve Scrunchies</h1>
+  <p>Pick a sleeve, add a name, number or team name, and watch your pair come to life. Custom pairs ship in 2–3 days.</p>
 </header>
 
-<section class="hero">
-
-    <h1>SLEEVE SCRUNCHIES®</h1>
-
-    <div class="hero-tagline">
-        SUNS OUT. GUNS OUT.
-    </div>
-
-    <div class="hero-subtag">
-        YOU HAVE THE RIGHT TO BARE ARMS.
-    </div>
-
-    <p class="hero-description">
-        The original sleeve holder designed for athletes who want to
-        keep their sleeves up, stay cool and play without distractions.
-    </p>
-
-    <div class="million">
-        OVER 9 MILLION SOLD
-    </div>
-
+<section class="gallery" id="gallery" aria-label="Real custom sleeves">
+  <h2>Real custom sleeves from our shop</h2>
+  <div class="gal-grid" id="galGrid"></div>
 </section>
 
-<section class="sports" id="sports">
-
-    <h2 class="section-title">SHOP BY SPORT</h2>
-
-    <div class="sport-grid">
-
-        <a href="#soccer" class="sport-card soccer">
-            <h2>⚽ SOCCER</h2>
-            <p>Shop Soccer Sleeve Scrunchies</p>
-        </a>
-
-        <a href="#softball" class="sport-card softball">
-            <h2>🥎 SOFTBALL</h2>
-            <p>Shop Softball Sleeve Scrunchies</p>
-        </a>
-
-        <a href="#volleyball" class="sport-card volleyball">
-            <h2>🏐 VOLLEYBALL</h2>
-            <p>Shop Volleyball Sleeve Scrunchies</p>
-        </a>
-
+<section class="ideas" aria-label="Design ideas" hidden>
+  <div class="ideas-card">
+    <div class="ideas-top">
+      <h2>Need ideas? Tap one to start</h2>
+      <div class="ideas-nav">
+        <button id="ideaPrev" aria-label="Previous idea">◀</button>
+        <button id="ideaPause" aria-label="Pause ideas">Pause</button>
+        <button id="ideaNext" aria-label="Next idea">▶</button>
+      </div>
     </div>
-
+    <button class="idea-slide" id="ideaSlide"></button>
+    <div class="dots" id="ideaDots" aria-hidden="true"></div>
+  </div>
 </section>
 
-<section class="products">
+<main class="wrap" id="designer">
+  <div class="mini" id="mini" aria-hidden="true"></div>
+  <section class="preview" aria-label="Live preview">
+    <p class="label">Sleeve 1</p>
+    <div class="strap" id="s1"></div>
+    <p class="label">Sleeve 2</p>
+    <div class="strap" id="s2"></div>
+    <label class="guide"><input type="checkbox" id="showGuide"> Show print area (3.5" × 0.75")</label>
 
-    <!-- SOCCER -->
-    <div class="product-section" id="soccer">
+    <div class="price"><span id="priceLabel">1 pair</span><b id="priceEach"></b></div>
+    <p class="deal" id="dealNote"></p>
+    <p class="hint" id="stockNote" style="margin-top:0"></p>
+    <label class="spell" id="spellWrap"><input type="checkbox" id="spell"> <span id="spellText"></span></label>
+    <button class="btn primary" id="addBtn">🛒 Add to cart</button>
+    <button class="btn secondary" id="shareBtn">Save picture to share on TikTok</button>
+    <p class="msg" id="msg" role="status"></p>
 
-        <div class="product-heading">
-            <h2>⚽ SOCCER SLEEVE SCRUNCHIES</h2>
-            <span>Choose your color</span>
-        </div>
-
-        <div class="product-grid">
-
-            <div class="product-card">
-                <div class="product-image">
-                    <img src="Soccer Black.jpg" alt="Black Soccer Sleeve Scrunchies">
-                </div>
-                <div class="product-info">
-                    <h3>Black</h3>
-                    <p>Soccer Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOCCER NAVY<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>Navy</h3>
-                    <p>Soccer Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOCCER ROYAL<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>Royal</h3>
-                    <p>Soccer Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOCCER RED<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>Red</h3>
-                    <p>Soccer Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOCCER NEON GREEN<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>Neon Green</h3>
-                    <p>Soccer Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOCCER PURPLE<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>Purple</h3>
-                    <p>Soccer Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOCCER WHITE / BLACK<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>White / Black</h3>
-                    <p>Soccer Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOCCER PINK<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>Pink</h3>
-                    <p>Soccer Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOCCER TIE DYE<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>Tie Dye</h3>
-                    <p>Soccer Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
-
-        </div>
+    <div class="cart" id="cart" hidden>
+      <h2>Your order</h2>
+      <div id="items"></div>
+      <div id="sums"></div>
+      <div class="total"><span>Total (free shipping)</span><span id="total"></span></div>
+      <button class="btn primary" id="checkoutBtn">Checkout</button>
+      <div id="paySteps"></div>
     </div>
+    <button class="link" id="printBtn">Shop use: download print file (300 DPI)</button>
+  </section>
 
-    <!-- SOFTBALL -->
-    <div class="product-section" id="softball">
+  <section class="controls">
+    <fieldset>
+      <legend>1. Pick your sleeve</legend>
+      <p class="sub">Softball stitching — add your name</p>
+      <div class="tiles" id="preTiles"></div>
+      <p class="sub">Blank — build your own</p>
+      <div class="tiles" id="blankTiles"></div>
+    </fieldset>
 
-        <div class="product-heading">
-            <h2>🥎 SOFTBALL SLEEVE SCRUNCHIES</h2>
-            <span>Choose your color</span>
-        </div>
+    <fieldset>
+      <legend>2. Your text</legend>
+      <label class="check" id="plainWrap"><input type="checkbox" id="plain"> No name — just the sleeve (plain price)</label>
+      <input type="text" id="t1" maxlength="20" value="ADDISON 6" aria-label="Text for sleeve 1">
+      <p class="hint" id="fit1" aria-live="polite"></p>
+      <p class="hint">A name, number or team name. Examples: ADDISON 6, EMILY, #12, LADY HAWKS</p>
+      <label class="check"><input type="checkbox" id="diff"> Different text on the second sleeve</label>
+      <input type="text" id="t2" maxlength="20" value="#6" aria-label="Text for sleeve 2" hidden>
+      <p class="hint" id="fit2" aria-live="polite" hidden></p>
+    </fieldset>
 
-        <div class="product-grid">
+    <fieldset id="ballsBox">
+      <legend>3. Add softballs</legend>
+      <div class="chips" id="balls"></div>
+      <p class="hint">Each softball counts as one of your 12 spaces.</p>
+    </fieldset>
 
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOFTBALL BLACK<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>Black</h3>
-                    <p>Softball Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
+    <fieldset>
+      <legend id="lgFont">4. Lettering style</legend>
+      <div class="chips" id="fonts"></div>
+    </fieldset>
 
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOFTBALL ROYAL<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>Royal</h3>
-                    <p>Softball Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
+    <fieldset>
+      <legend id="lgInk">5. Print colors</legend>
+      <p class="sub">Name color</p>
+      <div class="swatches" id="inks"></div>
+      <p class="sub">Number color</p>
+      <div class="swatches" id="numInks"></div>
+      <p class="hint">Type a name and number together, like ADDISON 6, and the number gets its own color.</p>
+      <div id="moreBox">
+        <p class="sub">Outline color</p>
+        <div class="chips" id="outlines"></div>
+      </div>
+    </fieldset>
 
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOFTBALL RED<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>Red</h3>
-                    <p>Softball Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
+    <fieldset>
+      <legend id="lgQty">7. How many pairs?</legend>
+      <div class="qty">
+        <button id="minus" aria-label="One less pair">−</button>
+        <output id="qty">1</output>
+        <button id="plus" aria-label="One more pair">+</button>
+      </div>
+      <p class="sub">Buy more, save more — free shipping on everything</p>
+      <table class="ladder" id="ladder"></table>
+      <p class="hint">Mix and match! Each pair can be a different sleeve and name. The best price is added up for you in your order.</p>
+    </fieldset>
 
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOFTBALL WHITE<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>White</h3>
-                    <p>Softball Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
+    <fieldset id="teamBox">
+      <legend>Ordering for a whole team?</legend>
+      <p class="hint" style="margin-top:0">Type each player's name and number. Everyone gets the design above. 10 or more pairs get the team price.</p>
+      <div class="roster" id="roster"></div>
+      <button class="btn secondary" id="addPlayer">+ Add another player</button>
+      <p class="deal" id="teamNote"></p>
+      <label class="spell"><input type="checkbox" id="spellTeam"> I checked the spelling of every name and number</label>
+      <button class="btn primary" id="addTeam">🛒 Add all players to cart</button>
+    </fieldset>
+  </section>
+</main>
+<footer>Sleeve Scrunchies® by Flexer Sports</footer>
 
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOFTBALL PINK<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>Pink</h3>
-                    <p>Softball Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
+<script>
+/* ===== SETTINGS: change prices, limits and colors here ===== */
+// PRICES (free shipping on everything). Packs are added up automatically in the order.
+const PRICES = {
+  custom: {1:12.99, 2:24.99, 3:32.99, teamEach:9.99},  // with a name or number
+  plain:  {1:6.99,  2:12.99, 3:15.99, team10:39.99}    // pre-printed softball sleeve, no name (team = 10-pair pack)
+};
+// STRIPE BUY LINKS (Flexer Sports). Each pack has its own link. Prices above must match Stripe.
+const LINKS = {
+  plain:  {1:'https://buy.stripe.com/14AaEZ4HGblK1YU1Z09k402', 2:'https://buy.stripe.com/9B67sNgqo89y1YUavw9k403',
+           3:'https://buy.stripe.com/5kQ4gBeigdtSfPKcDE9k404', 10:'https://buy.stripe.com/28EbJ37TS9dCfPK9rs9k405'},
+  custom: {1:'https://buy.stripe.com/14AfZjgqo9dC6fagTU9k406', 2:'https://buy.stripe.com/8x214pa200H68ni3349k407',
+           3:'https://buy.stripe.com/6oU3cxb6475ufPKgTU9k408', team:'https://buy.stripe.com/5kQ7sNa20cpO6fa0UW9k409'}
+};
+const PACK_NAME = {1:'Single pair', 2:'BF Pack (2 pairs)', 3:'My Girls Pack (3 pairs)', 10:'Team Pack (10 pairs)'};
+const TEAM_MIN = 10;          // pairs needed for team price
+const SITE  = 'SleeveScrunchies.com';
+const TOTAL_SPACES = 12;      // letters/numbers + softballs (spaces and # are free)
+const MAX_LETTERS_4_BALLS = 6;// 2 softballs on each side leaves room for about 6 letters
 
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOFTBALL TIE DYE<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>Tie Dye</h3>
-                    <p>Softball Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
+// Sleeves you have in stock. group 'pre' = softballs already printed (customer adds text only).
+// show:false = hidden for now. Delete  show:false,  to put that sleeve back on the page.
+// stock: = how many PAIRS you have. Change the number when you restock or after orders ship.
+// TO RESTOCK: press Ctrl+F, search  stock:  and change the number on that sleeve's line.
+// Plain and custom orders on the same sleeve share the same count. 0 = shows Sold out.
+const SLEEVES = [
+  {id:'stitch',      stock:30,             name:'Yellow Stitching', group:'pre',   c:'#f4e12c', pattern:'stitch'},
+  {id:'sb-black',    stock:30,             name:'Black',            group:'pre',   c:'#151515', pattern:'balls'},
+  {id:'sb-royal',    stock:30,             name:'Royal Blue',       group:'pre',   c:'#1f4fd1', pattern:'balls'},
+  {id:'sb-red',      stock:30,             name:'Red',              group:'pre',   c:'#d62828', pattern:'balls'},
+  {id:'sb-pink',     stock:30,             name:'Pink',             group:'pre',   c:'#ff3fa4', pattern:'balls'},
+  {id:'sb-tiedye',   stock:30,             name:'Tie-Dye',          group:'pre',   c:'tiedye',  pattern:'balls'},
+  {id:'blank-white', stock:40,              name:'Blank White',      group:'blank', c:'#ffffff'},
+  {id:'blank-black', stock:40,              name:'Blank Black',      group:'blank', c:'#151515'},
+  {id:'sb-white',    stock:30, show:false, name:'White',            group:'pre',   c:'#ffffff', pattern:'balls'}
+];
+const LOW_STOCK = 30;   // at or below this, the page says "Only __ left"
+const INKS = [
+  {id:'white', name:'White', c:'#ffffff'}, {id:'black', name:'Black', c:'#111111'},
+  {id:'red', name:'Red', c:'#d62828'}, {id:'royal', name:'Royal Blue', c:'#1f4fd1'},
+  {id:'pink', name:'Hot Pink', c:'#ff3fa4'}, {id:'orange', name:'Orange', c:'#f26a1b'}
+];
+const FONTS = [
+  {id:'jersey',  name:'Jersey',  fam:'"Rockwell Extra Bold",Rockwell,"Roboto Slab","Arial Black",serif', w:800, st:'normal'},
+  {id:'block',   name:'Block',   fam:'"Arial Black","Arial Bold",Arial,sans-serif', w:900, st:'normal'},
+  {id:'varsity', name:'Varsity', fam:'Impact,"Haettenschweiler","Arial Narrow Bold",sans-serif', w:400, st:'normal'}
+];
+// Softball choices: how many on the left and right of the text
+const BALLS = [
+  {id:'none',  name:'None',            L:0, R:0},
+  {id:'left',  name:'Left',            L:1, R:0},
+  {id:'right', name:'Right',           L:0, R:1},
+  {id:'both',  name:'Both sides',      L:1, R:1},
+  {id:'both2', name:'2 on each side',  L:2, R:2}
+];
+// Outline: outer color + white inner ring (like the real ADDISON 6 pucs)
+const OUTLINES = [
+  {id:'red',   name:'Red',    c:'#e0452b'}, {id:'orange', name:'Orange', c:'#f26a1b'}, {id:'black', name:'Black',  c:'#111111'},
+  {id:'royal', name:'Blue',   c:'#1f4fd1'}, {id:'pink',  name:'Pink',   c:'#ff3fa4'},
+  {id:'none',  name:'No outline', c:null}
+];
 
-        </div>
-    </div>
+// Ideas box: each one loads straight into the designer when tapped
+const IDEAS = [
+  {cap:'Name + number, a softball on each side', st:{sleeve:'blank-white', t1:'AVA 12', balls:'both', font:'jersey', ink:'black', numInk:'red', outline:'red'}},
+  {cap:'Just a name, no softballs', st:{sleeve:'blank-black', t1:'MADISON', balls:'none', font:'varsity', ink:'white', numInk:'red', outline:'red'}},
+  {cap:'2 softballs on each side', st:{sleeve:'blank-white', t1:'EMMA', balls:'both2', font:'jersey', ink:'black', numInk:'red', outline:'red'}},
+  {cap:'Just a number', st:{sleeve:'stitch', t1:'#7', balls:'none', font:'block', ink:'black', numInk:'red', outline:'red'}},
+  {cap:'Team name', st:{sleeve:'blank-black', t1:'LADY HAWKS', balls:'none', font:'varsity', ink:'white', numInk:'white', outline:'red'}},
+  {cap:'Your name on our softball stitching', st:{sleeve:'stitch', t1:'CAROLINE 21', balls:'none', font:'jersey', ink:'black', numInk:'red', outline:'red'}},
+  {cap:'Softball Mom', st:{sleeve:'blank-white', t1:'SOFTBALL MOM', balls:'none', font:'block', ink:'black', numInk:'red', outline:'red'}}
+];
 
-    <!-- VOLLEYBALL -->
-    <div class="product-section" id="volleyball">
+// REAL PHOTOS of finished sleeves (files in the img folder).
+// A photo only shows if its sleeve is showing on the page (see show:false above).
+const GALLERY = [
+  {img:'riley-4',     sleeve:'stitch',      t1:'RILEY 4'},
+  {img:'emma-3',      sleeve:'blank-white', t1:'EMMA 3',     balls:'both'},
+  {img:'paisley-16',  sleeve:'blank-black', t1:'PAISLEY 16', balls:'both'},
+  {img:'ella-14',     sleeve:'sb-tiedye',   t1:'ELLA 14'}
+];
+// Other photos already uploaded, if you want to swap one in: caroline-21 (sb-royal), bella-4 / morgan-5 (sb-black), leah-20 (sb-tiedye)
 
-        <div class="product-heading">
-            <h2>🏐 VOLLEYBALL SLEEVE SCRUNCHIES</h2>
-            <span>Built for the court</span>
-        </div>
+/* ===== STATE (these are the starting choices) ===== */
+const S = {sleeve:'blank-white', t1:'ADDISON 6', t2:'#6', diff:false, font:'jersey', balls:'both',
+           ink:'black', numInk:'red', outline:'red', qty:1, guide:false, plain:false};
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('ss_cart3') || '[]'); } catch(e) { cart = []; }
 
-        <div class="product-grid">
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const money = n => '$' + n.toFixed(2);
+const find = (arr, id) => arr.find(x => x.id === id);
+const sleeve = () => find(SLEEVES, S.sleeve);
+const isPre = () => sleeve().group === 'pre';
+const isPlain = () => isPre() && S.plain;
+/* ===== INVENTORY: stock minus what is already in this customer's order ===== */
+const inCart = id => cart.filter(it => it.sleeve === id).reduce((s, it) => s + it.qty, 0);
+const left = id => { const sl = find(SLEEVES, id); return Math.max(0, (sl.stock ?? 999) - inCart(id)); };
+const stockText = id => { const n = left(id); return n === 0 ? 'Sold out' : n <= LOW_STOCK ? `Only ${n} left` : `${n} in stock`; };
+const ballsNow = () => isPre() ? BALLS[0] : find(BALLS, S.balls);
+const outlineNow = () => {
+  const o = find(OUTLINES, S.outline);
+  return (isPre() && !o.c) ? OUTLINES[0] : o;     // pre-printed sleeves always get the badge outline
+};
+// Run something as if the choices were different (used for ideas and sleeve tiles)
+function withState(st, fn){
+  const old = Object.assign({}, S); Object.assign(S, st);
+  try { return fn(); } finally { Object.assign(S, old); }
+}
 
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">VOLLEYBALL BLACK<br>Amazon photo goes here</div>
-                </div>
-                <div class="product-info">
-                    <h3>Black</h3>
-                    <p>Volleyball Sleeve Scrunchies</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
+/* ===== SOFTBALL (matches the printed pucs) ===== */
+const shrink = (k, inner) => `<g transform="translate(50 50) scale(${k}) translate(-50 -50)">${inner}</g>`;
+function plainBall(){
+  return `<circle cx="50" cy="50" r="46" fill="#f4e12c"/>
+    <path d="M27 11 C44 32 44 68 27 89" fill="none" stroke="#e0452b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M73 11 C56 32 56 68 73 89" fill="none" stroke="#e0452b" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#111" stroke-width="4"/>`;
+}
+function ballSVG(badge){
+  if (!badge) return plainBall();
+  return `<circle cx="50" cy="50" r="50" fill="${badge}"/><circle cx="50" cy="50" r="46.5" fill="#fff"/>${shrink(0.82, plainBall())}`;
+}
+// Small softball for the printed scattered pattern (stitch marks on the seams)
+function patternBall(cx, cy, r, rot){
+  return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${r / 46}) translate(-50 -50)">
+    <circle cx="50" cy="50" r="46" fill="#f4e12c"/>
+    <path d="M27 11 C44 32 44 68 27 89" fill="none" stroke="#e0452b" stroke-width="4"/>
+    <path d="M73 11 C56 32 56 68 73 89" fill="none" stroke="#e0452b" stroke-width="4"/>
+    <path d="M27 11 C44 32 44 68 27 89" fill="none" stroke="#e0452b" stroke-width="14" stroke-dasharray="3 9"/>
+    <path d="M73 11 C56 32 56 68 73 89" fill="none" stroke="#e0452b" stroke-width="14" stroke-dasharray="3 9"/></g>`;
+}
+// Fixed "random" spots so every customer sees the same pattern
+const SCATTER = [[40,30,-20],[95,72,15],[150,26,40],[205,66,-35],[262,32,10],[318,74,-10],[372,28,25],
+                 [428,68,-40],[484,30,5],[540,72,30],[596,28,-25],[652,70,20]];
 
-        </div>
-    </div>
+/* ===== MEASURE TEXT so it always fits the print area ===== */
+const mctx = document.createElement('canvas').getContext('2d');
+function measure(text, f, size){
+  mctx.font = `${f.st} ${f.w} ${size}px ${f.fam}`;
+  return mctx.measureText(text).width;
+}
 
-    <!-- HEADBANDS -->
-    <div class="product-section" id="headbands">
+/* ===== PRINT AREA ARTWORK: 350 x 75 units = 3.5" x 0.75" ===== */
+function splitNumber(t){
+  // "ADDISON 6" -> name "ADDISON", number "6".  "#12" alone stays as one piece.
+  const m = t.match(/^(.*\S)\s+(#?\d{1,3})$/);
+  return m ? {name:m[1], num:m[2]} : {name:t, num:''};
+}
+function printArt(text){
+  const W = 350, H = 75, M = 3;
+  const f = find(FONTS, S.font);
+  const ink = find(INKS, S.ink).c;
+  const numInk = find(INKS, S.numInk).c;
+  const badge = outlineNow().c;
+  const b = ballsNow();
+  const ICON = badge ? 72 : 62, GAP = badge ? 1 : 8, STEP = ICON * 0.62;   // STEP = overlap for 2 balls on a side
+  const sideW = n => n ? ICON + (n - 1) * STEP : 0;
+  const t = text.trim().toUpperCase();
+  const {name, num} = splitNumber(t);
+  const OUT = badge ? 0.34 : 0, IN = badge ? 0.17 : 0;   // outline thickness, as a share of letter size
+  const SPACE = 0.22;                                     // gap between name and number
+  const widthAt = s => measure(name, f, s) + (num ? s * SPACE + measure(num, f, s) : 0) + s * OUT;
+  const maxSize = badge ? 56 : 64;
+  const ballsW = sideW(b.L) + sideW(b.R) + (b.L ? GAP : 0) + (b.R ? GAP : 0);
+  const avail = W - 2 * M - ballsW;
+  // Keep letters tall like real jersey lettering: first squeeze them narrower (down to 72%), then shrink if still too long
+  let size = maxSize, sx = 1;
+  if (t) {
+    const w = widthAt(maxSize);
+    if (w > avail) sx = Math.max(0.72, avail / w);
+    if (w * sx > avail) size = Math.max(12, maxSize * avail / (w * sx));
+  }
+  const tw = t ? widthAt(size) * sx : 0;
+  const total = tw + (t ? ballsW : Math.max(0, ballsW - GAP));
+  let x = (W - total) / 2;
+  let out = '';
+  const drawBalls = n => {
+    for (let k = 0; k < n; k++) {
+      out += `<g transform="translate(${(x + k * STEP).toFixed(1)},${((H - ICON) / 2).toFixed(1)}) scale(${ICON / 100})">${ballSVG(badge)}</g>`;
+    }
+    x += sideW(n) + GAP;
+  };
+  if (b.L) drawBalls(b.L);
+  if (t) {
+    const tx = size * OUT / 2, ty = H / 2 + size * 0.36;
+    out += `<g transform="translate(${x.toFixed(1)},0) scale(${sx.toFixed(3)},1)">`;
+    const attrs = `x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-family='${f.fam}' font-weight="${f.w}" font-style="${f.st}" font-size="${size.toFixed(1)}"`;
+    const spans = (nameFill, numFill) => `<tspan fill="${nameFill}">${esc(name)}</tspan>` +
+      (num ? `<tspan dx="${(size * SPACE).toFixed(1)}" fill="${numFill}">${esc(num)}</tspan>` : '');
+    if (badge) {
+      out += `<text ${attrs} stroke="${badge}" stroke-width="${(size * OUT).toFixed(1)}" stroke-linejoin="round">${spans(badge, badge)}</text>`;
+      out += `<text ${attrs} stroke="#fff" stroke-width="${(size * IN).toFixed(1)}" stroke-linejoin="round">${spans('#fff', '#fff')}</text>`;
+    }
+    out += `<text ${attrs}>${spans(ink, numInk)}</text></g>`;
+    x += tw + GAP;
+  }
+  if (b.R) drawBalls(b.R);
+  return out;
+}
 
-        <div class="product-heading">
-            <h2>ATHLETIC HEADBANDS</h2>
-            <span>Stay focused. Stay in place.</span>
-        </div>
+/* ===== FULL STRAP: 700 x 100 units = 7" x 1" ===== */
+let uid = 0;
+function strapSVG(text, opts = {}){
+  const id = 'g' + (++uid);
+  const sl = sleeve();
+  // Real photo of the sleeve (img/sleeve-<id>.jpg), loaded as data so saved pictures include it
+  const photo = PHOTO[sl.id] || `img/sleeve-${sl.id}.jpg`;
+  const guide = (opts.guide ?? S.guide) ? `<rect x="${PRINT_X}" y="12.5" width="350" height="75" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 700 100" role="img" aria-label="${esc(sl.name)} sleeve with ${esc(text || 'no text')}">
+    <defs><clipPath id="${id}"><rect x="0" y="0" width="700" height="100" rx="6"/></clipPath></defs>
+    <g clip-path="url(#${id})"><rect width="700" height="100" fill="#111"/>
+    <image href="${photo}" xlink:href="${photo}" x="0" y="0" width="700" height="100" preserveAspectRatio="none"/></g>
+    <g transform="translate(${PRINT_X},12.5)">${printArt(text)}</g>${guide}</svg>`;
+}
+// The name goes in the middle of the printed part (the velcro tab takes up the left end)
+const PRINT_X = 231;
+const PHOTO = {};
+function loadPhotos(){
+  SLEEVES.forEach(sl => {
+    fetch(`img/sleeve-${sl.id}.jpg`).then(r => r.ok ? r.blob() : null).then(b => {
+      if (!b) return;
+      const fr = new FileReader();
+      fr.onload = () => { PHOTO[sl.id] = fr.result; buildChoices(); render(); };
+      fr.readAsDataURL(b);
+    }).catch(() => {});
+  });
+}
 
-        <div class="product-grid">
+/* ===== PRICING: picks the cheapest mix of singles, BF Packs and My Girls Packs ===== */
+// Splits a number of pairs into the cheapest set of Stripe packs (1, 2, 3, plus 10-pair packs for plain)
+function packsFor(n, kind){
+  if (n <= 0) return [];
+  if (kind === 'custom' && n >= TEAM_MIN) return ['team'];
+  const p = PRICES[kind];
+  const sizes = kind === 'plain' ? [1, 2, 3, 10] : [1, 2, 3];
+  const cost = s => s === 10 ? p.team10 : p[s];
+  const best = [{c:0, from:0}];
+  for (let i = 1; i <= n; i++) {
+    best[i] = {c:Infinity, from:0};
+    for (const s of sizes) if (i >= s && best[i - s].c + cost(s) < best[i].c - 1e-9) best[i] = {c:best[i - s].c + cost(s), from:s};
+  }
+  const out = []; let i = n;
+  while (i > 0) { out.push(best[i].from); i -= best[i].from; }
+  return out.sort((a, b) => b - a);
+}
+function priceFor(n, kind){
+  if (n <= 0) return 0;
+  if (kind === 'custom' && n >= TEAM_MIN) return Math.round(n * PRICES.custom.teamEach * 100) / 100;
+  const p = PRICES[kind];
+  return Math.round(packsFor(n, kind).reduce((t, s) => t + (s === 10 ? p.team10 : p[s]), 0) * 100) / 100;
+}
+function dealName(n){
+  if (n >= TEAM_MIN) return 'Team price!';
+  if (n === 3) return 'My Girls Pack price!';
+  if (n === 2) return 'BF Pack price!';
+  if (n > 3) return 'Pack pricing applied!';
+  return '';
+}
+function ladderHTML(){
+  const c = PRICES.custom, pl = PRICES.plain;
+  return `<tr><th></th><th>With name</th><th>Plain</th></tr>
+    <tr><td>1 pair</td><td>${money(c[1])}</td><td>${money(pl[1])}</td></tr>
+    <tr><td>BF Pack (2)</td><td>${money(c[2])}</td><td>${money(pl[2])}</td></tr>
+    <tr><td>My Girls Pack (3)</td><td>${money(c[3])}</td><td>${money(pl[3])}</td></tr>
+    <tr><td>Team (${TEAM_MIN}+)</td><td>${money(c.teamEach)} each</td><td>${money(pl.team10)} per ${TEAM_MIN}-pair pack</td></tr>`;
+}
 
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOFTBALL HEADBAND<br>YELLOW / RED STITCHING</div>
-                </div>
-                <div class="product-info">
-                    <h3>Softball</h3>
-                    <p>Yellow / Red Stitching</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
+/* ===== RENDER ===== */
+function render(){
+  const plain = isPlain();
+  const t1 = plain ? '' : S.t1, t2 = plain ? '' : (S.diff ? S.t2 : S.t1);
+  $('s1').innerHTML = strapSVG(t1);
+  $('s2').innerHTML = strapSVG(t2);
+  $('mini').innerHTML = strapSVG(t1, {guide:false});
+  $('spellWrap').hidden = plain;
+  const shown = [t1.trim().toUpperCase(), S.diff ? t2.trim().toUpperCase() : ''].filter(Boolean);
+  $('spellText').textContent = shown.length ? `I checked the spelling: ${shown.join(' / ')}` : 'I checked the spelling';
+  const kind = plain ? 'plain' : 'custom';
+  $('priceLabel').textContent = `${S.qty} pair${S.qty > 1 ? 's' : ''}${plain ? ' (plain)' : ''}`;
+  $('priceEach').textContent = money(priceFor(S.qty, kind));
+  $('dealNote').textContent = dealName(S.qty);
+  document.querySelectorAll('[data-stock]').forEach(el => {
+    const id = el.dataset.stock, n = left(id);
+    el.textContent = stockText(id);
+    el.classList.toggle('low', n <= LOW_STOCK);
+    el.parentElement.disabled = n === 0 && id !== S.sleeve;
+  });
+  const nowLeft = left(S.sleeve);
+  $('stockNote').textContent = nowLeft === 0 ? `${sleeve().name} is sold out. Please pick another sleeve.`
+    : S.qty > nowLeft ? `Only ${nowLeft} pairs of ${sleeve().name} left. Lower the number of pairs.`
+    : nowLeft <= LOW_STOCK ? `Only ${nowLeft} pairs of ${sleeve().name} left.` : '';
+  $('stockNote').style.color = (nowLeft === 0 || S.qty > nowLeft) ? '#b42318' : '';
+  // Plain sleeves: no text, so hide the lettering steps and the team roster
+  $('plainWrap').hidden = !isPre();
+  $('plain').checked = plain;
+  $('t1').disabled = plain; $('diff').disabled = plain;
+  ['lgFont','lgInk'].forEach(id => $(id).parentElement.hidden = plain);
+  $('moreBox').hidden = plain;
+  $('teamBox').hidden = plain;
+  $('qty').textContent = S.qty;
+  $('t2').hidden = !S.diff;
+  // Pre-printed sleeves already have softballs, so hide the softball step and the "no outline" choice
+  $('ballsBox').hidden = isPre();
+  const n0 = isPre() ? 3 : 4;
+  $('lgFont').textContent = `${n0}. Lettering style`;
+  $('lgInk').textContent = `${n0 + 1}. Print colors`;
+  $('lgQty').textContent = plain ? '3. How many pairs?' : `${n0 + 2}. How many pairs?`;
+  document.querySelectorAll('[data-outline="none"]').forEach(b => b.hidden = isPre());
+  renderCart();
+}
 
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOFTBALL HEADBAND<br>TIE DYE</div>
-                </div>
-                <div class="product-info">
-                    <h3>Softball</h3>
-                    <p>Tie Dye</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
+function tileSVG(id){
+  return withState({sleeve:id, t1:'', balls:'none'}, () => strapSVG('', {guide:false}));
+}
+function buildChoices(){
+  const tile = s => `<button class="tile" data-sleeve="${s.id}">${tileSVG(s.id)}${esc(s.name)}<span class="stock" data-stock="${s.id}"></span></button>`;
+  $('preTiles').innerHTML = SLEEVES.filter(s => s.group === 'pre' && s.show !== false).map(tile).join('');
+  $('blankTiles').innerHTML = SLEEVES.filter(s => s.group === 'blank' && s.show !== false).map(tile).join('');
+  $('balls').innerHTML = BALLS.map(b => {
+    const n = b.L + b.R;
+    const pics = Array.from({length:n}, (_, k) => `<g transform="translate(${k * 62} 0)">${plainBall()}</g>`).join('');
+    return `<button class="chip" data-balls="${b.id}">${n ? `<svg viewBox="0 0 ${100 + (n - 1) * 62} 100" aria-hidden="true">${pics}</svg>` : ''}${b.name}</button>`;
+  }).join('');
+  $('fonts').innerHTML = FONTS.map(f =>
+    `<button class="chip" data-font="${f.id}" style="font-family:${esc(f.fam)};font-weight:${f.w};font-style:${f.st}">${f.name}</button>`).join('');
+  $('inks').innerHTML = INKS.map(s =>
+    `<button class="sw" data-ink="${s.id}" title="${s.name}" aria-label="${s.name} name color" style="background:${s.c}"></button>`).join('');
+  $('numInks').innerHTML = INKS.map(s =>
+    `<button class="sw" data-numink="${s.id}" title="${s.name}" aria-label="${s.name} number color" style="background:${s.c}"></button>`).join('');
+  $('outlines').innerHTML = OUTLINES.map(o =>
+    `<button class="chip" data-outline="${o.id}">${o.c ? `<span style="width:22px;height:22px;border-radius:50%;background:${o.c};box-shadow:inset 0 0 0 4px #fff,0 0 0 1px #999"></span>` : ''}${o.name}</button>`).join('');
+  syncPressed();
+}
 
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOCCER HEADBAND<br>BLACK</div>
-                </div>
-                <div class="product-info">
-                    <h3>Soccer</h3>
-                    <p>Black</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
+function syncPressed(){
+  const set = (sel, key, val) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === val));
+  set('[data-sleeve]', 'sleeve', S.sleeve);
+  set('[data-balls]', 'balls', S.balls);
+  set('[data-font]', 'font', S.font);
+  set('[data-ink]', 'ink', S.ink);
+  set('[data-numink]', 'numink', S.numInk);
+  set('[data-outline]', 'outline', outlineNow().id);
+}
 
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOCCER HEADBAND<br>ROYAL</div>
-                </div>
-                <div class="product-info">
-                    <h3>Soccer</h3>
-                    <p>Royal</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
+/* ===== LETTER LIMITS =====
+   12 spaces total. Each softball uses one. Only letters and numbers count (spaces and # are free).
+   No softballs: 12.  One: 11.  Both sides: 10.  2 on each side: 6 (the 4 softballs take most of the room). */
+const countChars = s => (s.match(/[A-Za-z0-9]/g) || []).length;
+const limitFor = ballsId => {
+  if (isPre()) return TOTAL_SPACES;
+  const b = find(BALLS, ballsId);
+  const lim = TOTAL_SPACES - b.L - b.R;
+  return (b.L + b.R === 4) ? Math.min(lim, MAX_LETTERS_4_BALLS) : lim;
+};
+const limitNow = () => limitFor(S.balls);
+const longest = () => Math.max(countChars(S.t1), S.diff ? countChars(S.t2) : 0);
+function trimTo(s, limit){
+  let n = 0, out = '';
+  for (const ch of s) {
+    if (/[A-Za-z0-9]/.test(ch)) { if (n >= limit) continue; n++; }
+    out += ch;
+  }
+  return out;
+}
+function fitNote(id, text, extra, warn){
+  const n = countChars(text), lim = limitNow(), el = $(id);
+  if (extra) { el.textContent = extra; el.style.color = warn ? '#b42318' : '#1a7f37'; return; }
+  if (n >= lim && !isPre() && S.balls !== 'none')
+    el.textContent = 'Perfect fit! Need more letters? Choose fewer softballs.';
+  else if (n >= lim)
+    el.textContent = 'Perfect fit! That fills the sleeve.';
+  else
+    el.textContent = `${n} of ${lim} letters and numbers`;
+  el.style.color = n >= lim ? '#1a7f37' : '';
+}
+function refreshNotes(extra, warn){
+  fitNote('fit1', S.t1, extra, warn);
+  $('fit2').hidden = !S.diff;
+  if (S.diff) fitNote('fit2', S.t2);
+}
+function onType(key, id){
+  const box = $(id);
+  const fixed = trimTo(box.value.toUpperCase(), limitNow());
+  if (fixed !== box.value) {
+    const pos = Math.min(box.selectionStart, fixed.length);
+    box.value = fixed; box.setSelectionRange(pos, pos);
+  }
+  S[key] = box.value;
+  $('spell').checked = false;
+  render(); refreshNotes();
+}
+$('t1').addEventListener('input', () => onType('t1', 't1'));
+$('t2').addEventListener('input', () => onType('t2', 't2'));
 
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOCCER HEADBAND<br>RED</div>
-                </div>
-                <div class="product-info">
-                    <h3>Soccer</h3>
-                    <p>Red</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
+/* ===== CLICKS ON CHOICES ===== */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  let note = '', warn = false;
+  if (d.sleeve) {
+    const goingBlank = find(SLEEVES, d.sleeve).group === 'blank';
+    if (goingBlank && longest() > limitFor(S.balls)) S.balls = 'none';   // keep every letter when switching to blank
+    S.sleeve = d.sleeve;
+    // Light letters on dark blank sleeves, dark letters on white
+    if (d.sleeve === 'blank-black' && S.ink === 'black') S.ink = 'white';
+    if (d.sleeve === 'blank-white' && S.ink === 'white') S.ink = 'black';
+  }
+  else if (d.balls) {
+    if (longest() > limitFor(d.balls)) {
+      note = `That's too many letters for ${find(BALLS, d.balls).name.toLowerCase()}. Shorten the text or pick fewer softballs.`;
+      warn = true;
+    } else S.balls = d.balls;
+  }
+  else if (d.font) S.font = d.font;
+  else if (d.ink) S.ink = d.ink;
+  else if (d.numink) S.numInk = d.numink;
+  else if (d.outline) S.outline = d.outline;
+  else return;
+  syncPressed(); render(); refreshNotes(note, warn);
+});
+$('diff').addEventListener('change', e => {
+  S.diff = e.target.checked;
+  if (S.diff) { S.t2 = trimTo(S.t2.toUpperCase(), limitNow()); $('t2').value = S.t2; }
+  render(); refreshNotes();
+});
+$('showGuide').addEventListener('change', e => { S.guide = e.target.checked; render(); });
+$('minus').addEventListener('click', () => { S.qty = Math.max(1, S.qty - 1); render(); });
+$('plus').addEventListener('click', () => { S.qty = Math.min(99, Math.max(1, left(S.sleeve)), S.qty + 1); render(); });
 
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="photo-placeholder">SOCCER HEADBAND<br>WHITE</div>
-                </div>
-                <div class="product-info">
-                    <h3>Soccer</h3>
-                    <p>White</p>
-                    <a href="#" class="buy-button">SHOP NOW</a>
-                </div>
-            </div>
+/* ===== IDEAS BOX ===== */
+let ideaIdx = 0, ideaTimer = null;
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ideaPaused = reduceMotion;
+function showIdea(i){
+  ideaIdx = (i + IDEAS.length) % IDEAS.length;
+  const idea = IDEAS[ideaIdx];
+  const svg = withState(Object.assign({diff:false, guide:false}, idea.st), () => strapSVG(idea.st.t1, {guide:false}));
+  $('ideaSlide').innerHTML = `${svg}<div class="idea-cap">${esc(idea.cap)}</div><div class="idea-tap">Tap to use this design and add your name</div>`;
+  $('ideaSlide').setAttribute('aria-label', `Idea: ${idea.cap}, ${idea.st.t1}. Tap to use this design`);
+  $('ideaDots').innerHTML = IDEAS.map((_, k) => `<span class="${k === ideaIdx ? 'on' : ''}"></span>`).join('');
+}
+function startIdeas(){
+  clearInterval(ideaTimer);
+  if (!ideaPaused) ideaTimer = setInterval(() => showIdea(ideaIdx + 1), 3500);
+  $('ideaPause').textContent = ideaPaused ? 'Play' : 'Pause';
+  $('ideaPause').setAttribute('aria-label', ideaPaused ? 'Play ideas' : 'Pause ideas');
+}
+$('ideaPrev').addEventListener('click', () => { showIdea(ideaIdx - 1); startIdeas(); });
+$('ideaNext').addEventListener('click', () => { showIdea(ideaIdx + 1); startIdeas(); });
+$('ideaPause').addEventListener('click', () => { ideaPaused = !ideaPaused; startIdeas(); });
+$('ideaSlide').addEventListener('click', () => {
+  const st = IDEAS[ideaIdx].st;
+  Object.assign(S, st, {diff:false, plain:false});
+  $('t1').value = S.t1; $('diff').checked = false;
+  ideaPaused = true; startIdeas();
+  syncPressed(); render(); refreshNotes('Design loaded! Type your name and number in the box above.');
+  focusName();
+});
 
-        </div>
-    </div>
+/* ===== REAL SLEEVES GALLERY ===== */
+function buildGallery(){
+  const list = GALLERY.filter(g => { const sl = find(SLEEVES, g.sleeve); return sl && sl.show !== false; });
+  $('gallery').hidden = list.length === 0;
+  $('galGrid').innerHTML = list.map(g => {
+    const i = GALLERY.indexOf(g), sl = find(SLEEVES, g.sleeve);
+    return `<div class="gal-card"><img src="img/${esc(g.img)}.jpg" alt="${esc(g.t1)} on a ${esc(sl.name)} Sleeve Scrunchie" loading="lazy">
+      <div class="gal-cap">${esc(g.t1)}<span>${esc(sl.name)}</span></div></div>`;
+  }).join('');
+}
+$('galGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-gal]');
+  if (!b) return;
+  e.stopPropagation();
+  const g = GALLERY[+b.dataset.gal];
+  Object.assign(S, {sleeve:g.sleeve, t1:g.t1, balls:g.balls || 'none', font:'jersey', ink:'black', numInk:'red',
+                    outline:'red', diff:false, plain:false});
+  $('t1').value = S.t1; $('diff').checked = false; $('spell').checked = false;
+  ideaPaused = true; startIdeas();
+  syncPressed(); render(); refreshNotes('Design loaded! Type your name and number in the box above.');
+  focusName();
+});
+// Jump straight to the name box, highlight it, and select the sample name so typing replaces it
+function focusName(){
+  const box = $('t1');
+  box.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'center'});
+  box.focus({preventScroll:true});
+  box.select();
+  box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+}
 
-</section>
+/* ===== PLAIN (no name) ===== */
+$('plain').addEventListener('change', e => { S.plain = e.target.checked; render(); refreshNotes(); });
 
-<section class="story">
+/* ===== TEAM ROSTER ===== */
+let roster = ['', '', ''];
+function drawRoster(){
+  $('roster').innerHTML = roster.map((v, i) => `<div class="roster-row"><span>${i + 1}.</span>
+    <input type="text" data-player="${i}" value="${esc(v)}" placeholder="NAME  #" aria-label="Player ${i + 1} name and number">
+    ${roster.length > 1 ? `<button data-drop="${i}" aria-label="Remove player ${i + 1}">Remove</button>` : ''}</div>`).join('');
+  teamNote();
+}
+function teamNote(){
+  const n = roster.filter(v => v.trim()).length;
+  const left = TEAM_MIN - n;
+  $('teamNote').textContent = n === 0 ? '' : left > 0
+    ? `${n} player${n > 1 ? 's' : ''}. Add ${left} more for the team price (${money(PRICES.custom.teamEach)} each).`
+    : `${n} players: team price! ${money(priceFor(n, 'custom'))} total.`;
+}
+$('roster').addEventListener('input', e => {
+  const box = e.target.closest('[data-player]');
+  if (!box) return;
+  const fixed = trimTo(box.value.toUpperCase(), limitNow());
+  if (fixed !== box.value) { const pos = Math.min(box.selectionStart, fixed.length); box.value = fixed; box.setSelectionRange(pos, pos); }
+  roster[+box.dataset.player] = box.value;
+  teamNote();
+});
+$('roster').addEventListener('click', e => {
+  const b = e.target.closest('[data-drop]');
+  if (!b) return;
+  roster.splice(+b.dataset.drop, 1); drawRoster();
+});
+$('addPlayer').addEventListener('click', () => {
+  roster.push(''); drawRoster();
+  const boxes = document.querySelectorAll('[data-player]'); boxes[boxes.length - 1].focus();
+});
+$('addTeam').addEventListener('click', () => {
+  const names = roster.map(v => v.trim().toUpperCase()).filter(Boolean);
+  if (!names.length) { say('Type at least one player name first.', true); return; }
+  if (!$('spellTeam').checked) { say('Please check every name, then tick the spelling box.', true); $('spellTeam').focus(); return; }
+  if (names.length > left(S.sleeve)) { say(`Sorry, we only have ${left(S.sleeve)} pairs of ${sleeve().name} left. Pick another sleeve or fewer players.`, true); return; }
+  names.forEach(n => cart.push({sleeve:S.sleeve, t1:n, t2:n, font:S.font, balls:isPre() ? 'none' : S.balls,
+    ink:S.ink, numInk:S.numInk, outline:outlineNow().id, qty:1}));
+  saveCart(); renderCart();
+  roster = ['', '', '']; drawRoster(); $('spellTeam').checked = false;
+  say(`Added ${names.length} player${names.length > 1 ? 's' : ''} to your order.`);
+});
 
-    <div class="story-inner">
+/* ===== ORDER LIST ===== */
+function describe(it){
+  if (it.plain) return `${find(SLEEVES, it.sleeve).name} softball design · plain, no name`;
+  const parts = [`"${it.t1 || '(no text)'}"`];
+  if (it.t2 !== it.t1) parts.push(`/ "${it.t2 || '(no text)'}"`);
+  const sl = find(SLEEVES, it.sleeve);
+  parts.push(`· ${sl.name}${sl.group === 'pre' ? ' softball design' : ''}`);
+  if (sl.group === 'blank') parts.push(`· Softballs: ${find(BALLS, it.balls).name}`);
+  parts.push(`· ${find(INKS, it.ink).name} name, ${find(INKS, it.numInk).name} number, ${find(OUTLINES, it.outline).name} outline, ${find(FONTS, it.font).name} letters`);
+  return parts.join(' ');
+}
+function itemPic(it){
+  const st = {sleeve:it.sleeve, t1:it.t1 || '', t2:it.t2 || '', diff:false, guide:false, plain:!!it.plain,
+              font:it.font || S.font, balls:it.balls || 'none', ink:it.ink || S.ink, numInk:it.numInk || S.numInk, outline:it.outline || S.outline};
+  try {
+    const one = withState(st, () => strapSVG(it.plain ? '' : st.t1, {guide:false}));
+    const two = (!it.plain && st.t2 !== st.t1) ? withState(st, () => strapSVG(st.t2, {guide:false})) : '';
+    return one + two;
+  } catch(e) { return ''; }
+}
+function saveCart(){ try { localStorage.setItem('ss_cart3', JSON.stringify(cart)); } catch(e) {} }
+function renderCart(){
+  $('cart').hidden = cart.length === 0;
+  $('cartCount').textContent = cart.reduce((s, it) => s + it.qty, 0);
+  if ($('paySteps')) $('paySteps').innerHTML = '';
+  $('items').innerHTML = cart.map((it, i) =>
+    `<div class="item"><div class="item-body"><div class="item-pic">${itemPic(it)}</div><span>${it.qty} × ${esc(describe(it))}</span></div><button data-remove="${i}">Remove</button></div>`).join('');
+  const nC = cart.filter(it => !it.plain).reduce((s, it) => s + it.qty, 0);
+  const nP = cart.filter(it => it.plain).reduce((s, it) => s + it.qty, 0);
+  const pC = priceFor(nC, 'custom'), pP = priceFor(nP, 'plain');
+  const line = (n, kind, price) => n ? `<div class="sum"><span>${n} ${kind} pair${n > 1 ? 's' : ''} <span class="deal">${dealName(n)}</span></span><span>${money(price)}</span></div>` : '';
+  $('sums').innerHTML = line(nC, 'custom', pC) + line(nP, 'plain', pP);
+  const full = nC * PRICES.custom[1] + nP * PRICES.plain[1];
+  const save = full - pC - pP;
+  $('total').textContent = money(pC + pP) + (save > 0.004 ? `  (you save ${money(save)})` : '');
+}
+$('goCart').addEventListener('click', () => {
+  if (cart.length) {
+    const c = $('cart');
+    c.scrollIntoView({behavior:'smooth', block:'center'});
+    c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+  } else {
+    $('addBtn').scrollIntoView({behavior:'smooth', block:'center'});
+    $('msg').textContent = 'Your cart is empty. Design a pair and click "Add to cart".';
+  }
+});
+$('items').addEventListener('click', e => {
+  const b = e.target.closest('[data-remove]');
+  if (!b) return;
+  cart.splice(+b.dataset.remove, 1); saveCart(); renderCart();
+});
+$('addBtn').addEventListener('click', () => {
+  const n = left(S.sleeve);
+  if (n === 0) { say(`Sorry, ${sleeve().name} is sold out. Please pick another sleeve.`, true); return; }
+  if (S.qty > n) { say(`Sorry, we only have ${n} pairs of ${sleeve().name} left.`, true); return; }
+  if (isPlain()) {
+    cart.push({sleeve:S.sleeve, plain:true, t1:'', t2:'', qty:S.qty});
+    saveCart(); renderCart();
+    say(`Added ${S.qty} plain pair${S.qty > 1 ? 's' : ''} to your order.`); return;
+  }
+  if (!S.t1.trim() && (isPre() || S.balls === 'none')) { say('Type a name, number or team name first.', true); return; }
+  if (S.t1.trim() && !$('spell').checked) { say('Please check the spelling, then tick the box above.', true); $('spell').focus(); return; }
+  cart.push({sleeve:S.sleeve, t1:S.t1.trim().toUpperCase(), t2:(S.diff ? S.t2 : S.t1).trim().toUpperCase(), font:S.font,
+             balls:isPre() ? 'none' : S.balls, ink:S.ink, numInk:S.numInk, outline:outlineNow().id, qty:S.qty});
+  saveCart(); renderCart();
+  $('spell').checked = false;
+  say(`Added ${S.qty} pair${S.qty > 1 ? 's' : ''} to your order. Design another or check out.`);
+});
+/* ===== CHECKOUT: sends each pack to its Stripe link, with the design written into the order ===== */
+const SLEEVE_CODE = {'sb-black':'BLK','sb-royal':'ROY','sb-red':'RED','sb-pink':'PNK','sb-tiedye':'TIE',
+                     'stitch':'YELLOWSTITCH','blank-white':'BLANKWHITE','blank-black':'BLANKBLACK'};
+const codeText = s => (s || '').toUpperCase().replace(/#/g, 'N').replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+function pairCode(it){
+  const sl = SLEEVE_CODE[it.sleeve] || it.sleeve;
+  if (it.plain) return 'PLAIN_' + sl;
+  let t = codeText(it.t1);
+  if (it.t2 !== it.t1) t += '_AND_' + codeText(it.t2);
+  return [sl, t, it.balls, it.font, it.ink, it.numInk, it.outline].join('-').toUpperCase();
+}
+// Stripe shows this as the order's reference. Letters, numbers, - and _ only, 200 max.
+function refFor(codes){
+  const groups = [];
+  codes.forEach(c => { const g = groups.find(x => x.c === c); if (g) g.n++; else groups.push({c, n:1}); });
+  let ref = 'SS--' + groups.map(g => (g.n > 1 ? g.n + 'X-' : '') + g.c).join('--');
+  if (ref.length > 200) ref = ref.slice(0, 194) + '--MORE';
+  return ref;
+}
+const payUrl = (link, codes) => link + '?client_reference_id=' + encodeURIComponent(refFor(codes));
+function buildPayments(){
+  const pays = [];
+  ['custom', 'plain'].forEach(kind => {
+    const pairs = [];
+    cart.filter(it => !!it.plain === (kind === 'plain'))
+        .forEach(it => { for (let k = 0; k < it.qty; k++) pairs.push(pairCode(it)); });
+    if (!pairs.length) return;
+    const label = kind === 'custom' ? 'custom' : 'plain';
+    const packs = packsFor(pairs.length, kind);
+    let at = 0;
+    if (packs[0] === 'team') {
+      pays.push({title:`custom team order (${pairs.length} pairs)`, price:priceFor(pairs.length, 'custom'),
+                 url:payUrl(LINKS.custom.team, pairs),
+                 note:`On the payment page, set the quantity to ${pairs.length}.`});
+      return;
+    }
+    const tens = packs.filter(s => s === 10).length;
+    if (tens) {
+      pays.push({title:`plain Team Pack${tens > 1 ? 's' : ''} (${tens * 10} pairs)`, price:tens * PRICES.plain.team10,
+                 url:payUrl(LINKS.plain[10], pairs.slice(0, tens * 10)),
+                 note:tens > 1 ? `On the payment page, set the quantity to ${tens} packs.` : ''});
+      at = tens * 10;
+    }
+    packs.filter(s => s !== 10).forEach(s => {
+      pays.push({title:`${label} ${PACK_NAME[s]}`, price:PRICES[kind][s],
+                 url:payUrl(LINKS[kind][s], pairs.slice(at, at + s)), note:''});
+      at += s;
+    });
+  });
+  return pays;
+}
+$('checkoutBtn').addEventListener('click', () => {
+  const pays = buildPayments();
+  if (!pays.length) { say('Your order is empty.', true); return; }
+  const intro = pays.length > 1
+    ? `Your order is paid in ${pays.length} quick steps, one for each pack. Each button opens a secure Stripe page. Come back here for the next step.`
+    : 'This opens a secure Stripe payment page.';
+  $('paySteps').innerHTML = `<p class="hint">${intro} On the payment page, type the names and sleeve colors in the boxes so we can double-check your order.</p>` +
+    pays.map((p, i) => `<a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener">${pays.length > 1 ? `Step ${i + 1}: ` : ''}Pay for ${esc(p.title)} · ${money(p.price)}</a>` +
+      (p.note ? `<p class="hint">${esc(p.note)}</p>` : '')).join('');
+  say('');
+});
+function say(text, warn){ $('msg').textContent = text; $('msg').style.color = warn ? '#b42318' : '#1a7f37'; }
 
-        <h2>THE ORIGINAL SLEEVE HOLDER.</h2>
+/* ===== PICTURE EXPORTS ===== */
+function svgToPNG(svg, w, h, filename){
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(img, 0, 0, w, h);
+    c.toBlob(b => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b); a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }, 'image/png');
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+const inner = s => s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+const safeName = s => (s || 'design').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'design';
 
-        <p>
-            Sleeve Scrunchies® were created to give athletes a simple
-            way to keep their sleeves up and their arms free.
-        </p>
+// Vertical 1080 x 1920 picture for TikTok / Instagram stories
+$('shareBtn').addEventListener('click', () => {
+  const t2 = S.diff ? S.t2 : S.t1;
+  const strap = (t, y, rot) => `<g transform="translate(540,${y}) rotate(${rot}) translate(-480,-68.6) scale(1.3559)">
+      <svg viewBox="0 0 700 100" width="708" height="108">${inner(strapSVG(t, {guide:false}))}</svg></g>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <rect width="1080" height="1920" fill="#111"/>
+    <text x="540" y="300" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-style="italic" font-size="130" fill="#fff">SUNS OUT</text>
+    <text x="540" y="440" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-style="italic" font-size="130" fill="#f5a20a">GUNS OUT</text>
+    ${strap(S.t1, 820, -4)}
+    ${strap(t2, 1130, 3)}
+    <text x="540" y="1620" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="46" fill="#fff">Design yours at</text>
+    <text x="540" y="1695" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="56" fill="#f5a20a">${SITE}</text>
+  </svg>`;
+  svgToPNG(svg, 1080, 1920, `my-sleeve-scrunchies-${safeName(S.t1)}.png`);
+  say('Picture saved. Post it on TikTok!');
+});
 
-        <p>
-            Invented in the USA and trusted by athletes for more than
-            25 years.
-        </p>
+// Print-ready file: the name pieces at true size, 300 DPI, see-through background
+$('printBtn').addEventListener('click', () => {
+  const t2 = S.diff ? S.t2 : S.t1;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="525" viewBox="0 0 350 175">
+    <g>${printArt(S.t1)}</g><g transform="translate(0,100)">${printArt(t2)}</g></svg>`;
+  svgToPNG(svg, 1050, 525, `PRINT-${safeName(S.sleeve + '-' + S.t1)}-3.5x0.75in-300dpi.png`);
+  say('Print file saved: two 3.5" × 0.75" pieces at 300 DPI.');
+});
 
-        <div class="story-highlight">
-            OVER 9 MILLION SOLD.
-        </div>
-
-    </div>
-
-</section>
-
-<footer>
-    <strong>SLEEVE SCRUNCHIES®</strong><br><br>
-    The Original Sleeve Holder<br>
-    © 2026 Flexer Sports Inc. All Rights Reserved.
-</footer>
-
+$('ladder').innerHTML = ladderHTML();
+drawRoster();
+buildChoices();
+buildGallery();
+render();
+refreshNotes();
+loadPhotos();
+// Ideas slideshow is turned off (section hidden). To bring it back, remove  hidden  from the ideas section and un-comment:
+// showIdea(0); startIdeas();
+</script>
 </body>
 </html>
