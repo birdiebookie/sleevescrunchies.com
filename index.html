@@ -29,6 +29,13 @@ header p{margin:8px auto 0;color:var(--muted);max-width:640px}
 .flash{animation:flash 2.2s ease-out}
 @keyframes flash{0%,55%{box-shadow:0 0 0 6px #f5a20a;border-color:#f5a20a}100%{box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.flash{animation:none;box-shadow:0 0 0 6px #f5a20a}}
+/* Empty name box: pulsing red outline + blinking prompt until they type */
+#t1:placeholder-shown:not(:disabled){border-color:#d62828;animation:askName 1.6s ease-in-out infinite}
+#t1::placeholder{color:#d62828;opacity:1;font-weight:800}
+#t1:placeholder-shown:not(:disabled)::placeholder{animation:blinkWord 1.6s step-end infinite}
+@keyframes askName{0%,100%{box-shadow:0 0 0 0 rgba(214,40,40,.45)}50%{box-shadow:0 0 0 7px rgba(214,40,40,0)}}
+@keyframes blinkWord{0%,100%{opacity:1}50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){#t1:placeholder-shown:not(:disabled),#t1:placeholder-shown::placeholder{animation:none}}
 
 /* Ideas box */
 .ideas{max-width:1120px;margin:16px auto 0;padding:0 20px}
@@ -118,6 +125,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:30px}
 .gocart{position:fixed;top:12px;right:12px;z-index:50;display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;padding:12px 18px;border-radius:999px;border:3px solid #fff;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .gocart b{background:#fff;color:var(--accent);border-radius:999px;min-width:30px;padding:0 8px;text-align:center}
 @media(max-width:640px){.gocart{top:auto;bottom:14px;right:14px}}
+.promo{max-width:900px;margin:14px auto 0;padding:0 16px}
+.promo video{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.12);background:#f4f4f4}
 [hidden]{display:none !important}
 </style>
 </head>
@@ -129,6 +138,10 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:30px}
   <h1>Design Your Own Sleeve Scrunchies</h1>
   <p>Pick a sleeve, add a name, number or team name, and watch your pair come to life. Custom pairs ship in 2–3 days.</p>
 </header>
+
+<section class="promo" aria-label="How it works video">
+  <video src="img/promo-video.mp4" poster="img/promo-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+</section>
 
 <section class="gallery" id="gallery" aria-label="Real custom sleeves">
   <h2>Real custom sleeves from our shop</h2>
@@ -190,11 +203,11 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:30px}
     <fieldset>
       <legend>2. Your text</legend>
       <label class="check" id="plainWrap"><input type="checkbox" id="plain"> No name — just the sleeve (plain price)</label>
-      <input type="text" id="t1" maxlength="20" value="ADDISON 6" aria-label="Text for sleeve 1">
+      <input type="text" id="t1" maxlength="20" value="" placeholder="Type your name here" aria-label="Text for sleeve 1">
       <p class="hint" id="fit1" aria-live="polite"></p>
       <p class="hint">A name, number or team name. Examples: ADDISON 6, EMILY, #12, LADY HAWKS</p>
       <label class="check"><input type="checkbox" id="diff"> Different text on the second sleeve</label>
-      <input type="text" id="t2" maxlength="20" value="#6" aria-label="Text for sleeve 2" hidden>
+      <input type="text" id="t2" maxlength="20" value="" placeholder="Type sleeve 2 text" aria-label="Text for sleeve 2" hidden>
       <p class="hint" id="fit2" aria-live="polite" hidden></p>
     </fieldset>
 
@@ -331,7 +344,7 @@ const GALLERY = [
 // Other photos already uploaded, if you want to swap one in: caroline-21 (sb-royal), bella-4 / morgan-5 (sb-black), leah-20 (sb-tiedye)
 
 /* ===== STATE (these are the starting choices) ===== */
-const S = {sleeve:'blank-white', t1:'ADDISON 6', t2:'#6', diff:false, font:'jersey', balls:'both',
+const S = {sleeve:'blank-white', t1:'', t2:'', diff:false, font:'jersey', balls:'both',
            ink:'black', numInk:'red', outline:'red', qty:1, guide:false, plain:false};
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('ss_cart3') || '[]'); } catch(e) { cart = []; }
@@ -460,7 +473,7 @@ function strapSVG(text, opts = {}){
     <defs><clipPath id="${id}"><rect x="0" y="0" width="700" height="100" rx="6"/></clipPath></defs>
     <g clip-path="url(#${id})"><rect width="700" height="100" fill="#111"/>
     <image href="${photo}" xlink:href="${photo}" x="0" y="0" width="700" height="100" preserveAspectRatio="none"/></g>
-    <g transform="translate(${PRINT_X},12.5)">${printArt(text)}</g>${guide}</svg>`;
+    <g transform="translate(${PRINT_X},12.5)"${opts.ghost ? ' opacity="0.4"' : ''}>${printArt(text)}</g>${guide}</svg>`;
 }
 // The name goes in the middle of the printed part (the velcro tab takes up the left end)
 const PRINT_X = 231;
@@ -519,9 +532,12 @@ function ladderHTML(){
 function render(){
   const plain = isPlain();
   const t1 = plain ? '' : S.t1, t2 = plain ? '' : (S.diff ? S.t2 : S.t1);
-  $('s1').innerHTML = strapSVG(t1);
-  $('s2').innerHTML = strapSVG(t2);
-  $('mini').innerHTML = strapSVG(t1, {guide:false});
+  // Nothing typed yet: show a faded sample so the sleeve never looks empty (never goes in the cart)
+  const SAMPLE = 'YOUR NAME 00';
+  const g1 = !plain && !t1.trim(), g2 = !plain && !t2.trim();
+  $('s1').innerHTML = strapSVG(g1 ? SAMPLE : t1, {ghost:g1});
+  $('s2').innerHTML = strapSVG(g2 ? SAMPLE : t2, {ghost:g2});
+  $('mini').innerHTML = strapSVG(g1 ? SAMPLE : t1, {guide:false, ghost:g1});
   $('spellWrap').hidden = plain;
   const shown = [t1.trim().toUpperCase(), S.diff ? t2.trim().toUpperCase() : ''].filter(Boolean);
   $('spellText').textContent = shown.length ? `I checked the spelling: ${shown.join(' / ')}` : 'I checked the spelling';
@@ -846,7 +862,7 @@ $('addBtn').addEventListener('click', () => {
     saveCart(); renderCart();
     say(`Added ${S.qty} plain pair${S.qty > 1 ? 's' : ''} to your order.`); return;
   }
-  if (!S.t1.trim() && (isPre() || S.balls === 'none')) { say('Type a name, number or team name first.', true); return; }
+  if (!S.t1.trim()) { say('Add a name first — type it in the box under "2. Your text".', true); focusName(); return; }
   if (S.t1.trim() && !$('spell').checked) { say('Please check the spelling, then tick the box above.', true); $('spell').focus(); return; }
   cart.push({sleeve:S.sleeve, t1:S.t1.trim().toUpperCase(), t2:(S.diff ? S.t2 : S.t1).trim().toUpperCase(), font:S.font,
              balls:isPre() ? 'none' : S.balls, ink:S.ink, numInk:S.numInk, outline:outlineNow().id, qty:S.qty});
